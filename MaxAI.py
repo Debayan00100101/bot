@@ -1,9 +1,9 @@
 import requests
 import streamlit as st
 st.set_page_config(page_title="Max", page_icon="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg", layout="wide")
-st.header("✒️Moc - Your Bot Assistant")
+st.header("✒️Super-Max - Your Bot Assistant")
 server_url = "https://en.wikipedia.org/w/api.php"
-st.chat_message("assistant", avatar="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg").write("Hello! I am Moc, your bot assistant. How can I help you with fetching nice data from Wikipidea?")
+st.chat_message("assistant", avatar="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg").write("Hello! I am Super-Max, your bot assistant. How can I help you with fetching nice data from Wikipidea?")
 def genai(prompt):
     try:
         search_res = requests.get(server_url, params={
@@ -50,4 +50,5 @@ if prompt := st.chat_input("Ask me anything..."):
     with st.spinner("Fetching..."):
         response = genai(prompt)
     st.session_state.messages.append({"role": "ai", "content": response})
+
     st.chat_message("ai", avatar="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg").write(response)
